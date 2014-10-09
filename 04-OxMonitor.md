@@ -227,7 +227,8 @@ let rec periodic_stats_request sw interval xid pat =
   let callback () =
     Printf.printf "Sending stats request to %Ld\n%!" sw; 
     send_stats_request sw xid
-      (Stats.AggregateRequest {as_of_match=pat; as_table_id=0xff; as_out_port=None});
+      (Stats.AggregateRequest 
+        {as_of_match=pat; as_table_id=0xff; as_out_port=None});
     periodic_stats_request sw interval xid pat in
   timeout interval callback
 ```
