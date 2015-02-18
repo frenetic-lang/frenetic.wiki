@@ -60,3 +60,20 @@ On the other language side:
 * Recommended reading:
   * [NetKAT: Semantic Foundations for Networks.](http://www.cs.cornell.edu/~jnfoster/papers/frenetic-netkat.pdf) In Symposium on Principles of Programming Languages (POPL), 2014
 
+# Frenetic Graphical User Interface (GUI)
+
+## Goals
+
+Using Frenetic requires writing code and getting exposed to low-level details. For certain tasks, it would be far more convenient to use a GUI that allows to carry out common operations such as defining the network access policy, or establishing the shortest path between 2 nodes.
+
+## Details
+
+This project consists of implementing a GUI for Frenetic. This should be implemented as a modern, reactive Web-based application. The GUI could implemented several possible features but at its basics it should provide (1) a view of the network map, (2) the ability to inspect the flowtable state, (3) a visualization of the policy, and (4) the ability to update the policy through the interface.
+The student could consider the [ONOS](http://onosproject.org/) Web interface for inspiration.
+
+## Other info
+* Mentor: Nate Foster or Marco Canini
+* Difficulty: easy
+* Programming languages: OCaml and JavaScript for the interface
+* Recommended reading:
+  * [NetKAT: Semantic Foundations for Networks.](http://www.cs.cornell.edu/~jnfoster/papers/frenetic-netkat.pdf) In Symposium on Principles of Programming Languages (POPL), 2014
