@@ -77,3 +77,26 @@ The student could consider the [ONOS](http://onosproject.org/) Web interface for
 * Programming languages: OCaml and JavaScript for the interface
 * Recommended reading:
   * [NetKAT: Semantic Foundations for Networks.](http://www.cs.cornell.edu/~jnfoster/papers/frenetic-netkat.pdf) In Symposium on Principles of Programming Languages (POPL), 2014
+
+
+# Frenetic Applications
+
+## Goals
+
+Frenetic is a very powerful framework for creating SDN controllers but there are only a few example applications that demonstrate the capabilities of the framework. The GSoC student could consider writing 2 or more example applications and integrate them within the Frenetic tutorial.
+
+## Details
+
+Example applications include:
+- Load balancer
+- Stateful firewall
+- Compact routing
+- ECMP
+- Fault-tolerant forwarding
+
+## Other info
+* Mentor: Nate Foster or Marco Canini
+* Difficulty: medium
+* Programming languages: OCaml
+* Recommended reading:
+  * [NetKAT: Semantic Foundations for Networks.](http://www.cs.cornell.edu/~jnfoster/papers/frenetic-netkat.pdf) In Symposium on Principles of Programming Languages (POPL), 2014
