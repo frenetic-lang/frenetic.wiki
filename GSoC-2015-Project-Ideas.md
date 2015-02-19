@@ -100,3 +100,20 @@ Example applications include:
 * Programming languages: OCaml
 * Recommended reading:
   * [NetKAT: Semantic Foundations for Networks.](http://www.cs.cornell.edu/~jnfoster/papers/frenetic-netkat.pdf) In Symposium on Principles of Programming Languages (POPL), 2014
+
+# Frenetic Portability (MacOS X)
+
+## Goals
+
+MacOS X doesn't have a viable OpenFlow implementation currently, but (as of 10.10 Yosemite) it does have the `vmnet` user-level network bridging framework included as part of the base distribution.  The goal of this project would be to port a minimal OpenFlow switch and controller such that it runs on MacOS X via a virtual `vmnet` interface.
+
+## Details
+
+* There exist OCaml bindings to `vmnet` at <https://github.com/mirage/ocaml-vmnet>
+* An OpenFlow switch needs to be written that uses the `vmnet` layer to forward Ethernet frames.
+* The Frenetic controller is written in OCaml, which may need minor porting to OSX for configuration purposes.
+
+## Other info
+* Mentor: Anil Madhavapeddy
+* Difficulty: medium
+* Programming languages: OCaml
