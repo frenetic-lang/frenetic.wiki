@@ -21,6 +21,13 @@ The Frenetic web site at http://frenetic-lang.org outlines the research behind F
 * [Frenetic Command Line](Command-Line)
 * NetKAT: [Surface Syntax](Netkat-Surface) - [Python](Netkat-Python) - [OCaml](Netkat-Ocaml) - [REST/JSON](Netkat-REST)
 
+## Frenetic Developer Information - Building From Source
+
+This information is for developers who want to work on the Frenetic software itself - not applications that sit on top of Frenetic.
+
+* [Using Frenetic Developer VM](http://github.com/frenetic-lang/frenetic-vm)
+* [Building Frenetic Completely From Source](Source-Build)
+
 ## Roadmaps, Ideas, and Archival Material
 
 * [Tutorial Notes](Tutorial-Notes)
