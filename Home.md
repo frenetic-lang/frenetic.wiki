@@ -1,4 +1,29 @@
-Frenetic Wiki
-=============
+# Frenetic Wiki
 
-Welcome to the Frenetic wiki. On this wiki, we host the [Frenetic Tutorial](wiki/Frenetic-Tutorial).
+Welcome to the Frenetic wiki!  Here we house some Quick Start Guides, reference materials,
+technical notes, and roadmaps.  
+
+The Frenetic Programmers Guide, which is open source as well, covers the entire process
+of building Frenetic-based SDN applications with Python.  It's housed [here](https://github.com/frenetic-lang/manual/blob/master/programmers_guide/frenetic_programmers_guide.pdf).
+
+The Frenetic web site at http://frenetic-lang.org outlines the research behind Frenetic.
+
+## Quick Start Guides
+
+* [Example Applications in Python](Examples-Python)
+* [Creating an Application in Python](Intro-Python)
+* [Creating an Application in OCaml with NetKAT](Intro-Ocaml-Netkat)
+* [Creating an Application in OCaml with Ox](Intro-Ocaml-Ox)
+* [Creating an Application with REST and JSON](Intro-Rest)
+
+## Reference Guides
+
+* [Frenetic Command Line](Command-Line)
+* NetKAT: [Surface Syntax](Netkat-Surface) - [Python](Netkat-Python) - [OCaml](Netkat-Ocaml)
+
+## Roadmaps, Ideas, and Archival Material
+
+* [Tutorial Notes](Tutorial-Notes)
+* Google Summer of Code 2014: [Proposal Template](GSoC-2014-Proposal-Template) - 
+  [Student Guide](GSoC-2014-Student-Guide) - [Project Ideas](GSoC-2014-Project-Ideas)
+* Google Summer of Code 2015: [Project Ideas](GSoC-2015-Project-Ideas)
