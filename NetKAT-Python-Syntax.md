@@ -1,5 +1,3 @@
-# NetKAT Python Syntax
-
 The NetKAT Python syntax requires the Frenetic Python extension to be installed (which is done by default on the
 Frenetic User and Developer VM's).  Your Python SDN net app speaks to Frenetic through the REST/JSON interface,
 but all those details are transparent to you.  
