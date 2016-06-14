@@ -1,5 +1,3 @@
-# Frenetic Wiki
-
 Welcome to the Frenetic wiki!  Here we house some Quick Start Guides, reference materials,
 technical notes, and roadmaps.  
 
