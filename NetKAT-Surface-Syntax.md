@@ -1,5 +1,3 @@
-# NetKAT Surface Syntax
-
 The NetKAT "native" syntax is used for the Frenetic subcommands `dump`, `compile-server` and `shell`.  It's also printed in log files when the `verbosity=debug` option for the `http-controller` subcommand.  NetKAT surface syntax files are usually stored in `.kat` files, but this extension is not required.   
 
 This syntax has the following benefits:
@@ -12,9 +10,9 @@ the resulting flow tables.
 And the following limitations:
 
 * It cannot express dynamic programs.   The rules expressed in a `.kat` file are fixed.
-* It does not have any variables, loops, or other constructs
+* It does not have any variables, loops, or other constructs.  However, you can use OCaml tied with NetKAT surface syntax.
 * It requires careful examination of precedence rules
-* MAC addresses and other fields must be specified in decimal integer format, which is less common than hex format.
+
 
 ## Predicates
 
