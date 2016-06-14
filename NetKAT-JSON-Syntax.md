@@ -1,4 +1,4 @@
-The NetKAT REST syntax is used underneath the covers for the `http-controller` subcommand.  The Frenetic Python library translates Python objects to REST/JSON calls to Frenetic.  You can use REST/JSON from any other programming language to create your own bindings.  
+The NetKAT JSON syntax is used underneath the covers for the `http-controller` subcommand.  The Frenetic Python library translates Python objects to REST/JSON calls to Frenetic.  You can use REST/JSON from any other programming language to create your own bindings.  
 
 This syntax has the following benefits:
 
@@ -7,7 +7,7 @@ This syntax has the following benefits:
 
 And the following limitations:
 
-* REST and JSON can be verbose
+* JSON can be verbose
 
 Only the NetKAT Syntax is presented here.  See TODO for details on REST URL's in which to use these JSON objects.
 
