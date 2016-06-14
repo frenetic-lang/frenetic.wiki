@@ -8,6 +8,7 @@ The Frenetic web site at http://frenetic-lang.org outlines the research behind F
 
 ## Quick Start Guides
 
+* [Getting Started With Frenetic User VM](Getting-Started-With-Frenetic-User-VM)
 * [Example Applications in Python](Python-Examples)
 * [Creating an Application in Python](Intro-Python)
 * [Creating an Application in OCaml with NetKAT](Intro-Ocaml-Netkat)
