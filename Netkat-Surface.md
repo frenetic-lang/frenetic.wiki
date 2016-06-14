@@ -26,9 +26,9 @@ outlined in the next section.
 | Predicate                   | Matches Packets With... |
 | --------------------------- | --------------------------------- |
 | `false`                     | matches no packets  |
-| `ethDst = 125344472129440`  | Ethernet destination address: a decimal integer, less than 48 bits   |
-| `ethSrc = 125344472129440`  | Ethernet source address: a decimal integer, less than 48 bits   |
-| `ethType = 2048`            | Ethernet type.  For VLAN packets, this is the type of the inner packet, per OpenFlow 1.0 |
+| `ethDst = 01:4a:6f:22:1f:42`  | Ethernet destination address: most common format is 6-byte colon-separated hex   |
+| `ethSrc = 01:4a:6f:22:1f:42`  | Ethernet source address  |
+| `ethType = 0x800`            | Ethernet type.  For VLAN packets, this is the type of the inner packet, per OpenFlow 1.0 |
 | `ip4Dst = 192.168.57.100`   | IPv4 desintation address: either host `192.168.57.100` or a CIDR-format network `192.168.57.0/24` |
 | `ip4Src = 192.168.57.100`   | IPv4 source address: either host `192.168.57.100` or a CIDR-format network `192.168.57.0/24` |
 | `ipProto = 6`               | IPv4 protocol number or ARP opcode.  Must be decimal and fit in 16 bits. | 
@@ -60,9 +60,9 @@ A NetKAT policy directs the switch to perform an action on a packet.
 | Policy | Does This With a Packet... |
 | ------------- | ------------- |
 | `drop` | Drops the packet  |
-| `ethDst := 125344472129440`  | Sets the ethernet destination address: a decimal integer, less than 48 bits   |
-| `ethSrc := 125344472129440`  | Sets the ethernet source address: a decimal integer, less than 48 bits   |
-| `ethType := 2048` | Sets the ethernet type.  For VLAN packets, sets inner packet type |
+| `ethDst := 01:4a:6f:22:1f:42`  | Sets the ethernet destination address: most common format is 6-byte colon-separated hex    |
+| `ethSrc := 01:4a:6f:22:1f:42`  | Sets the ethernet source address   |
+| `ethType := 0x800` | Sets the ethernet type.  For VLAN packets, sets inner packet type |
 | `filter pred` | Accepts all packets that meet the predicate.  Drops any other packets |
 | `id` | Accepts all packets |
 | `ip4Dst := 192.168.57.100` | Sets the IPv4 desintation address.  The address must be a 4-byte dotted notation host |
