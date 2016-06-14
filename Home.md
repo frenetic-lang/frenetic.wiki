@@ -17,7 +17,7 @@ The Frenetic web site at http://frenetic-lang.org outlines the research behind F
 ## Reference Guides
 
 * [Frenetic Command Line](Command-Line)
-* NetKAT: [Surface Syntax](NetKAT-Surface-Syntax) - [Python](NetKAT-Python-Syntax) - [OCaml](NetKAT-Ocaml-Syntax) - [REST/JSON](NetKAT-REST-Syntax)
+* NetKAT: [Surface Syntax](NetKAT-Surface-Syntax) - [Python](NetKAT-Python-Syntax) - [OCaml](NetKAT-Ocaml-Syntax) - [JSON](NetKAT-JSON-Syntax)
 
 ## Frenetic Developer Information - Building From Source
 
