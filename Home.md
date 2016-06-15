@@ -10,10 +10,10 @@ The Frenetic web site at http://frenetic-lang.org outlines the research behind F
 
 * [Getting Started With Frenetic User VM](Getting-Started-With-Frenetic-User-VM)
 * [Example Applications in Python](Python-Examples)
-* [Creating an Application in Python](Intro-Python)
-* [Creating an Application in OCaml with NetKAT](Intro-Ocaml-Netkat)
-* [Creating an Application in OCaml with Ox](Intro-Ocaml-Ox)
-* [Creating an Application with REST and JSON](Intro-Rest)
+* [Creating Apps With Python](Creating-Apps-With-Python)
+* [Creating Apps With OCaml and NetKAT](Creating-Apps-With-OCaml-and-NetKAT)
+* [Creating Apps With OCaml and Ox](Creating-Apps-With-OCaml-and-Ox)
+* [Creating Apps With REST and JSON](Creating-Apps-With-REST-and-JSON)
 
 ## Reference Guides
 
