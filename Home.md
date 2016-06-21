@@ -1,8 +1,7 @@
 Welcome to the Frenetic wiki!  Here we house some Quick Start Guides, reference materials,
 technical notes, and roadmaps.  
 
-The Frenetic Programmers Guide, which is open source as well, covers the entire process
-of building Frenetic-based SDN applications with Python.  It's housed [here](https://github.com/frenetic-lang/manual/blob/master/programmers_guide/frenetic_programmers_guide.pdf).
+The [Frenetic Programmers Guide](https://github.com/frenetic-lang/manual/blob/master/programmers_guide/frenetic_programmers_guide.pdf), which is open source as well, covers the entire process of building Frenetic-based SDN applications with Python.
 
 The Frenetic web site at http://frenetic-lang.org outlines the research behind Frenetic.
 
