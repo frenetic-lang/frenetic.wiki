@@ -95,9 +95,9 @@ And the header names are exactly those listed above in Field Match Primitives.  
 In addition, there are several options for setting the location.  
 
 ```
-  { "type": "test", "header": "location", "value": {"type":"physical", "port": 1} }
-  { "type": "test", "header": "location", "value": {"type":"query", "name": "tag"} }
-  { "type": "test", "header": "location", "value": {"type":"pipe", "name": "tag"} }
+  { "type": "mod", "header": "location", "value": {"type":"physical", "port": 1} }
+  { "type": "mod", "header": "location", "value": {"type":"query", "name": "tag"} }
+  { "type": "mod", "header": "location", "value": {"type":"pipe", "name": "tag"} }
 ```
 
 The first of these sends a packet to an egress port, the second to a statistics query bucket, the third to a controller.  Note that a packet may only go to ONE of these destinations ... to send copies to more than on destination, use a Union combination.
