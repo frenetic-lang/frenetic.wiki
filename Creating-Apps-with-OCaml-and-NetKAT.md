@@ -39,6 +39,8 @@ Then compile the code:
 frenetic@ubuntu-14.04:~/src/frenetic/examples$ ox-build template_netkat.d.byte
 ```
 
+> The `ox-build` is a bundled crutch build script, similar to Jane Street's `core-build`.  See Building below for more sophisticated compilation methods.
+
 In one Terminal window start up a sample Mininet network:
 
 ```
@@ -139,7 +141,7 @@ About half the commands send back `Deferred.t` types, meaning they are called as
 
 ## Using the NetKAT Camlp4 Syntax Extension
 
-_ Note: the syntax extension currently doesn't work.  _
+> __Note:__ the syntax extension currently doesn't work.  See https://github.com/frenetic-lang/frenetic/issues/507
 
 Function-based NetKAT can be verbose and difficult to trace.  You can use a variant of NetKAT Surface Syntax inside your OCaml program by using the NetKAT Syntax Extension.  The above template program written with the extension differs in one line:
 
@@ -150,8 +152,38 @@ open Frenetic_NetKAT
 
 let initial_policy : policy = <:netkat<port := pipe("controller")>>
 
-(* Remaning program .... *)
+(* Remaining program .... *)
 ```
 
-You compile this program with the `netkat-build` command of the Frenetic User VM:
+You compile this program with the `netkat-build` command of the Frenetic User VM.
 
+## Building
+
+The supplied `ox-build` script is nice for starting out.  The script looks like this:
+
+```
+ocamlbuild \
+  -use-ocamlfind -classic-display \
+  -pkg core -pkg async -pkg frenetic -pkg frenetic.async \
+  -tag thread -tag debug -tag annot -tag bin_annot -tag short_paths \
+  -cflags "-w -40" \
+  $@
+```
+
+You can add your own OPAM packages to the third line with the `-pkg` flag.  
+
+If this script starts getting too large, it's more scalable to use [Oasis](http://oasis.forge.ocamlcore.org/MANUAL.html) instead.  A section for an `_oasis` file would look like this:
+
+```
+Executable mynetkat 
+  Path: integration
+  MainIs: My_NetKAT_App.ml
+  Install: false
+  CompiledObject: native
+  BuildDepends:
+    async,
+    core,
+    frenetic,
+    frenetic.async,
+    async_extended
+```
