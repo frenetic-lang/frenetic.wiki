@@ -9,7 +9,7 @@ And the following limitations:
 
 * JSON can be verbose
 
-Only the NetKAT Syntax is presented here.  See TODO for details on REST URL's in which to use these JSON objects.
+Only the NetKAT Syntax is presented here.  See [here](Creating-Apps-With-REST-and-JSON) for details on REST URL's in which to use these JSON objects.
 
 ## Predicates
 
