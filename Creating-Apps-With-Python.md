@@ -92,7 +92,7 @@ In Python, each Frenetic event has a hook listed below. If the application defin
 
 ### connected()
 
-This handler is called when Frenetic has started up.  It waits a bit for the switches to send their initial connectiion messages, then Frenetic calls the handler with a dict of DPid's and values as a list of available ports for that particualr switch.
+This handler is called when Frenetic has started up.  It waits a bit for the switches to send their initial connection messages, then Frenetic calls the handler with a dict of DPid's and values as a list of available ports for that particular switch.
 
 ### packet_in(switch_id, port_id, payload)
 
@@ -139,10 +139,10 @@ config(options)
 
 config sets compiler options for Frenetic. These options are applied on the next update command.  `options` is a dict with the following keys:
 
-* `cache_prepare` (”empty” or ”keep”, defaults to empty): If keep, keep old policies after calling update command. There is an implicit Union between the old and new poli- cies in the new setup.
+* `cache_prepare` (”empty” or ”keep”, defaults to empty): If keep, keep old policies after calling update command. There is an implicit Union between the old and new policies in the new setup.
 * `dedup_flows` (boolean, defaults to true): If true, remove any OpenFlow table rules that are exactly alike.
 * `field_order` (”default”, ”heuristic”, or a list of < separated fields, defaults to heuristic): Set field order priority. On occasion, setting this may reduce the OpenFlow table size. The heuristic setting attempts the optimal ordering based on the fields in the policy.
-* `optimize` (boolean, defaults to true): If true, attempt to optimize the number of Open- Flow rules.
+* `optimize` (boolean, defaults to true): If true, attempt to optimize the number of OpenFlow rules.
 * `remove_tail_drops` (boolean, defaults to false): If true, remove any drop rules from the end of the OpenFlow table. This is necessary on switches like the Dell where the ACL table incorrectly prioritizes itself over all L2 and L3 table rules.
 
 ### pkt_out
@@ -161,7 +161,7 @@ The Python parameters are the same as their `packet_in` counterparts. The except
 ### port_stats
 
 ```
-port stats(switch id, port id)
+port_stats(switch id, port id)
 ```
 
 `port_stats` retrieves current port-level statistics for a certain switch and port. Sending a port_id of 0 retrieves stats of each operational port on that switch. Statistics attributes include:
