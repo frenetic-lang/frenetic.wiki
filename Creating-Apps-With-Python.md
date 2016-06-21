@@ -148,7 +148,7 @@ config sets compiler options for Frenetic. These options are applied on the next
 ### pkt_out
 
 ```
-pkt out(switch id, payload, plist, inport) 
+pkt_out(switch id, payload, plist, inport) 
 ```
 
 `pkt_out`, which in many ways is the analogue of the packet_in hook, sending a packet out to the switch for processing.
