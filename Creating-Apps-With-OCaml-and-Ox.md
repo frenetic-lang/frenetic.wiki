@@ -52,6 +52,6 @@ Then compile the code:
 frenetic@ubuntu-14.04:~/src/frenetic/examples$ ox-build template_ox.d.byte
 ```
 
-> The ox-build is a bundled crutch build script, similar to Jane Street's core-build. See [Creating-Apps-With-OCaml-and-NetKAT] for more sophisticated Build script tips.  
+> The ox-build is a bundled crutch build script, similar to Jane Street's core-build. See the [Build Section](Creating-Apps-With-OCaml-and-NetKAT) for more sophisticated Build script tips.  
 
 See the [API Documentation for Frenetic_OpenFlow0x01](http://frenetic-lang.github.io/frenetic/Frenetic_OpenFlow0x01) or in the source code on Github.  
