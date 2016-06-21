@@ -93,3 +93,122 @@ vagrant@frenetic:~/src/frenetic/examples$ curl -X GET http://localhost:9000/myap
 
 Note the last call blocks because the `pingall` only generated 6 events, and we got all of them.  When the next event becomes available, the REST command will unblock.  
 
+## Events
+
+In REST, calling the URL `/event/client_id` will return the JSON data below for a fire event, and block if there are no events available.  Each event type with its JSON counterpart is listed below.  Each time you call `/event` you receive at most one JSON object.
+
+### packet in
+
+```
+{ "type": "packet in", "switch id": 1981745, "port id": 1, "payload": {
+"id": 19283745, "buffer": "AB52DF57B12BF87216345" }}
+```
+
+The presence of the `id` attribute means the packet is Buffered. The `buffer` attribute is the packet contents encoded in Base64.
+
+### port down
+
+```
+{ "type": "port down", "switch id": 1981745, "port id": 1 }
+```
+
+The `port_down` event is fired when the port is disconnected, deactivated, reconfigured, or removed from the OpenFlow engine.
+
+### port up
+
+```
+{ "type": "port up", "switch id": 1981745, "port id": 1 }
+```
+
+The `port_up` event is fired when the port is connected, activated, reconfigured, or assigned
+to the OpenFlow engine and is ready to use.
+
+### switch down
+
+```
+{ "type": "switch down", "switch id": 1981745 }
+```
+
+The `switch_down` event is fired when the switch is gracefully stopped, or the OpenFlow engine has been stopped.
+
+### switch up
+
+```
+{ "type": "switch up", "switch id": 1981745, "ports": [1,2] }
+```
+
+The switch_up event is fired when the switch and OpenFlow engine are ready to use. The operational ports connected to OpenFlow are sent in ports.
+
+## Commands
+
+Frenetic _commands_ are equivalent to OpenFlow controller-to-switch messages.   Commands in REST are sent to the listed URL via GET or POST. The JSON data listed is an example request (for POSTs) or response (for GETs).
+
+### GET /current_switches
+
+```
+[ {"switch id": 1981745, "ports": [1,2] }, {"switch id": 9435797, "ports": [1] } ]
+```
+
+The current_switches command retrieves a dictionary of operational, OpenFlow enabled switches and their operational ports. The dictionary key is the DPID of the switch and the value is the list of port numbers for that switch.
+
+### POST /config
+
+```
+{"cache prepare":"keep", "field order":"default", "remove tail drops": false, "dedup flows": true,
+"optimize": true }
+```
+
+* `cache_prepare` (”empty” or ”keep”, defaults to empty): If keep, keep old policies after calling update command. There is an implicit Union between the old and new poli- cies in the new setup.
+* `dedup_flows` (boolean, defaults to true): If true, remove any OpenFlow table rules that are exactly alike.
+* `field_order` (”default”, ”heuristic”, or a list of < separated fields, defaults to heuristic): Set field order priority. On occasion, setting this may reduce the OpenFlow table size. The heuristic setting attempts the optimal ordering based on the fields in the policy.
+* `optimize` (boolean, defaults to true): If true, attempt to optimize the number of Open- Flow rules.
+* `remove_tail_drops` (boolean, defaults to false): If true, remove any drop rules from the end of the OpenFlow table. This is necessary on switches like the Dell where the ACL table incorrectly prioritizes itself over all L2 and L3 table rules.
+
+### GET /event/client_id
+
+See the Events section above for response formats.  
+
+### POST /pkt_out
+
+```
+{"switch":1981745, "in port":1, "actions": [ pol1, pol2 . . . poln ],
+"payload": { "id": 19283745, "buffer": "AB52DF57B12BF87216345" } }
+```
+
+`pkt_out`, which in many ways is the analogue of the packet_in hook, sending a packet out to the switch for processing.
+The Python parameters and REST attributes are the same as their packet_in counterparts. The exception is actions which is a JSON list of NetKAT policies.  These are listed in the [NetKAT JSON Syntax](NetKAT-JSON-Syntax) page.
+
+### GET /port_stats/switch/port
+
+```
+[ { "port no":1, . . . }, . . . ]
+```
+
+`port_stats` retrieves current port-level statistics for a certain switch and port. Sending a port_id of 0 retrieves stats of each operational port on that switch. Statistics attributes include:
+
+* `port_no` Port number
+* `rx_packets` Number of packets received
+* `tx_packets` Number of packets transmitted
+* `rx_bytes` Number of bytes received
+* `tx_bytes` Number of bytes transmitted
+* `rx_dropped` Number of packets attempted to receive, but dropped tx dropped Number of packets attempted to transmit, but  dropped 
+* `rx_errors` Number of packets errored upon receive
+* `tx_errors` Number of packets errored upon transmit
+* `rx_fram_err` Number of packets received with frame errors
+* `rx_over_err` Number of packets received with buffer overrun errors
+* `rx_crc_err` Number of packets received with CRC errors collisions Number of collisions detected
+
+### GET /query/label
+
+```
+{ "packets":1000, "bytes": 8000 }
+```
+
+`query` retrieves statistics from a query bucket named `label`. This label should have been set
+up in a `{"type":"mod", field:"port"}` policy. 
+
+### POST /update/client_id
+
+`update` sends a NetKAT policy to Frenetic, which will compile it into OpenFlow flow tables for each connected switch. In REST, the policy itself is the JSON packet representing the policy – generally the outermost envelope is a policy combinator like Union. 
+
+See the [NetKAT JSON Syntax](NetKAT-JSON-Syntax) page for details on how to write a NetKAT policy in JSON.  
