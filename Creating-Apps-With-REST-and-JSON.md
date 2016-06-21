@@ -97,47 +97,47 @@ Note the last call blocks because the `pingall` only generated 6 events, and we 
 
 In REST, calling the URL `/event/client_id` will return the JSON data below for a fire event, and block if there are no events available.  Each event type with its JSON counterpart is listed below.  Each time you call `/event` you receive at most one JSON object.
 
-### packet in
+### packet_in
 
 ```
-{ "type": "packet in", "switch id": 1981745, "port id": 1, "payload": {
+{ "type": "packet_in", "switch_id": 1981745, "port_id": 1, "payload": {
 "id": 19283745, "buffer": "AB52DF57B12BF87216345" }}
 ```
 
 The presence of the `id` attribute means the packet is Buffered. The `buffer` attribute is the packet contents encoded in Base64.
 
-### port down
+### port_down
 
 ```
-{ "type": "port down", "switch id": 1981745, "port id": 1 }
+{ "type": "port_down", "switch_id": 1981745, "port_id": 1 }
 ```
 
 The `port_down` event is fired when the port is disconnected, deactivated, reconfigured, or removed from the OpenFlow engine.
 
-### port up
+### port_up
 
 ```
-{ "type": "port up", "switch id": 1981745, "port id": 1 }
+{ "type": "port_up", "switch_id": 1981745, "port_id": 1 }
 ```
 
 The `port_up` event is fired when the port is connected, activated, reconfigured, or assigned
 to the OpenFlow engine and is ready to use.
 
-### switch down
+### switch_down
 
 ```
-{ "type": "switch down", "switch id": 1981745 }
+{ "type": "switch_down", "switch_id": 1981745 }
 ```
 
 The `switch_down` event is fired when the switch is gracefully stopped, or the OpenFlow engine has been stopped.
 
-### switch up
+### switch_up
 
 ```
-{ "type": "switch up", "switch id": 1981745, "ports": [1,2] }
+{ "type": "switch_up", "switch_id": 1981745, "ports": [1,2] }
 ```
 
-The switch_up event is fired when the switch and OpenFlow engine are ready to use. The operational ports connected to OpenFlow are sent in ports.
+The `switch_up` event is fired when the switch and OpenFlow engine are ready to use. The operational ports connected to OpenFlow are sent in ports.
 
 ## Commands
 
@@ -146,22 +146,22 @@ Frenetic _commands_ are equivalent to OpenFlow controller-to-switch messages.   
 ### GET /current_switches
 
 ```
-[ {"switch id": 1981745, "ports": [1,2] }, {"switch id": 9435797, "ports": [1] } ]
+[ {"switch_id": 1981745, "ports": [1,2] }, {"switch_id": 9435797, "ports": [1] } ]
 ```
 
-The current_switches command retrieves a dictionary of operational, OpenFlow enabled switches and their operational ports. The dictionary key is the DPID of the switch and the value is the list of port numbers for that switch.
+The `current_switches` command retrieves a dictionary of operational, OpenFlow enabled switches and their operational ports. The dictionary key is the DPID of the switch and the value is the list of port numbers for that switch.
 
 ### POST /config
 
 ```
-{"cache prepare":"keep", "field order":"default", "remove tail drops": false, "dedup flows": true,
+{"cache_prepare":"keep", "field_order":"default", "remove_tail_drops": false, "dedup_flows": true,
 "optimize": true }
 ```
 
-* `cache_prepare` (”empty” or ”keep”, defaults to empty): If keep, keep old policies after calling update command. There is an implicit Union between the old and new poli- cies in the new setup.
+* `cache_prepare` (”empty” or ”keep”, defaults to empty): If keep, keep old policies after calling update command. There is an implicit Union between the old and new policies in the new setup.
 * `dedup_flows` (boolean, defaults to true): If true, remove any OpenFlow table rules that are exactly alike.
 * `field_order` (”default”, ”heuristic”, or a list of < separated fields, defaults to heuristic): Set field order priority. On occasion, setting this may reduce the OpenFlow table size. The heuristic setting attempts the optimal ordering based on the fields in the policy.
-* `optimize` (boolean, defaults to true): If true, attempt to optimize the number of Open- Flow rules.
+* `optimize` (boolean, defaults to true): If true, attempt to optimize the number of OpenFlow rules.
 * `remove_tail_drops` (boolean, defaults to false): If true, remove any drop rules from the end of the OpenFlow table. This is necessary on switches like the Dell where the ACL table incorrectly prioritizes itself over all L2 and L3 table rules.
 
 ### GET /event/client_id
@@ -171,7 +171,7 @@ See the Events section above for response formats.
 ### POST /pkt_out
 
 ```
-{"switch":1981745, "in port":1, "actions": [ pol1, pol2 . . . poln ],
+{"switch":1981745, "in_port":1, "actions": [ pol1, pol2 . . . poln ],
 "payload": { "id": 19283745, "buffer": "AB52DF57B12BF87216345" } }
 ```
 
