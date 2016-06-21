@@ -23,7 +23,7 @@ s1 ...
 mininet>
 ```
 
-In another terminal window, start up Frenetic:
+In another terminal window, start up Frenetic.  The Frenetic HTTP controller listens on port 9000 by default -- you can change this with the `--http-port` command line switch.  
 
 ```
 frenetic@ubuntu-1404: ̃src/frenetic$ frenetic http-controller --verbosity debug
