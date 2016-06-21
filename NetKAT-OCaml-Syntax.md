@@ -1,37 +1,11 @@
 You have two options for creating SDN applications in OCaml:
 
-* The NetKAT Surface Syntax can be used as a camlp4 extension.
 * You can create NetKAT predicates and policies through function calls.
-
-## NetKAT With camlp4 Syntax Extension
-
-This option is the easier, but uses camlp4 which has been effectively deprecated by the OCaml programming community.  To use it in the Frenetic User VM, simply compile your program with the supplied `netkat-build` command.  This loads the syntax extension and applies it to your code.
-
-To use NetKAT inside your OCaml program, you use `<:natkat<...>>` and the [NetKAT Surface Syntax](NetKAT-Surface-Syntax) inside:
-
-```
-open Frenetic_NetKAT
-  (* ... *)
-  let out_port = 5 in 
-  let pol = <:netkat< filter(port = 1) ; port := $out_port >> in ...
-```
-
-You can pass variables into the NetKAT policy and predicates, as we did with `$out_port` above.  You can form combinations of policies in loops and conditionals.  This turns the NetKAT Surface Syntax into a full-blown dynamic language.  
-
-To compile the program:
-
-```
-   $ netkat-build Your_Program.d.byte
-   $ ./Your_Program.d.byte
-```
-
-Alternatively, you can compile the program into native machine language by using the `.native` suffix.  This is similar to other OCaml framework tools like `core-build`.  
-
-Generally, you use the NetKAT extensions in an OCaml SDN program, which we discuss TODO.
+* The NetKAT Surface Syntax can be used as a camlp4 extension.
 
 ## NetKAT With Function Calls
 
-The camlp4 extension compiles NetKAT Surface Syntax to pure NetKAT data structures.  But you can create these data structures manually as well.   This requires the `Frenetic_NetKAT` module in your code.
+This requires the `Frenetic_NetKAT` module in your code.
 
 ### Predicates
 
@@ -113,4 +87,33 @@ Seq (
   )  
 )
 ```
+
+## NetKAT With camlp4 Syntax Extension
+
+> The NetKAT camlp4 Syntax Extension currently doesn't work.  See https://github.com/frenetic-lang/frenetic/issues/507
+
+This option is the easier, but uses camlp4 which has been effectively deprecated by the OCaml programming community.  To use it in the Frenetic User VM, simply compile your program with the supplied `netkat-build` command.  This loads the syntax extension and applies it to your code.
+
+To use NetKAT inside your OCaml program, you use `<:natkat<...>>` and the [NetKAT Surface Syntax](NetKAT-Surface-Syntax) inside:
+
+```
+open Frenetic_NetKAT
+  (* ... *)
+  let out_port = 5 in 
+  let pol = <:netkat< filter(port = 1) ; port := $out_port >> in ...
+```
+
+You can pass variables into the NetKAT policy and predicates, as we did with `$out_port` above.  You can form combinations of policies in loops and conditionals.  This turns the NetKAT Surface Syntax into a full-blown dynamic language.  
+
+To compile the program:
+
+```
+   $ netkat-build Your_Program.d.byte
+   $ ./Your_Program.d.byte
+```
+
+Alternatively, you can compile the program into native machine language by using the `.native` suffix.  This is similar to other OCaml framework tools like `core-build`.  
+
+Generally, you use the NetKAT extensions in an OCaml SDN program, which we discuss [here](Creating-Apps-With-OCaml-and-NetKAT).
+
 
