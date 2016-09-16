@@ -35,7 +35,7 @@ outlined in the next section.
 | `tcpSrcPort = 12834`        | TCP/UDP source port |
 | `tcpDstPort = 80`           | TCP/UDP destination port. |
 | `true`                      | matches all packets |
-| `vlan = 1000`               | VLAN id. |
+| `vlanId = 1000`               | VLAN id. |
 | `vlanPcp = 1` | VLAN PCP. priority code point. |
 
 ## Combinations
@@ -71,7 +71,7 @@ A NetKAT policy directs the switch to perform an action on a packet.
 | `port := query("tag")` | Counts packet in a statistics bucket named `tag`.  |
 | `tcpSrcPort := 12834` | Sets the TCP/UDP source port |
 | `tcpDstPort := 80` | Sets the TCP/UDP destination port. |
-| `vlan := 1000` | Sets the VLAN id.  Implicitly wraps the packet in a VLAN header |
+| `vlanId := 1000` | Sets the VLAN id.  Implicitly wraps the packet in a VLAN header |
 | `vlanPcp := 1` | Sets the VLAN PCP, priority code point. Implicitly wraps the packet in a VLAN header.|
 
 ### Combinations
