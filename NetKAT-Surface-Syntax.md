@@ -123,7 +123,7 @@ The following policy can be used in a global NetKAT file for `frenetic dump glob
 
 | Policy | Does This To a Packet... |
 | ------------- | ------------- |
-| `sw1@p1 => sw2@p2` | Establishes a link between switch sw1, port p1 and switch sw2, port p2.  | 
+| `sw1@p1 => sw2@p2` | Forwards packets across the link from switch sw1, port p1 to switch sw2, port p2.  | 
 
 Some example global compilations files are in the code repository under `/examples/global`.  See the README file
 there for directions.
@@ -148,5 +148,5 @@ Virtual policies are generally used in the `ving_pol` and `vpol` files for `fren
 | `vport := 2` | Sets the virtual port for the packet  |
 | `vswitch := 98745` | Sets the virtual switch DPID for the packet  |
 
-Some example global compilations files are in the code repository under `/examples/virtual`.  See the README file
+Some example virtual compilations files are in the code repository under `/examples/virtual`.  See the README file
 there for directions.
