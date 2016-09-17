@@ -10,7 +10,7 @@ the resulting flow tables.
 And the following limitations:
 
 * It cannot express dynamic programs.   The rules expressed in a `.kat` file are fixed.
-* It does not have any variables, loops, or other constructs.  However, you can use OCaml tied with NetKAT surface syntax.
+* It does not have any variables, functions, or other constructs.  However, you can use OCaml tied with NetKAT surface syntax.
 * It requires careful examination of precedence rules
 
 
